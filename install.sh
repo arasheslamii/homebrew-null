@@ -26,7 +26,7 @@ FILE="null-$VERSION-$TARGET.tar.gz"
 BASE="https://github.com/$REPO/releases/download/v$VERSION"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
-say "Downloading Null $VERSION for $TARGET…"
+say "Downloading Null $VERSION for ${TARGET}..."
 curl -fsSL -o "$TMP/$FILE" "$BASE/$FILE" || die "download failed: $BASE/$FILE"
 curl -fsSL -o "$TMP/SHA256SUMS" "$BASE/SHA256SUMS" || die "couldn't download checksums."
 WANT=$(grep " $FILE\$" "$TMP/SHA256SUMS" | cut -d' ' -f1)
